@@ -171,5 +171,22 @@ uplift).
 
 ### How I used AI tools
 
-_Write this in your own words before submitting. Be specific and honest: which tool, what you asked it to do, what you
-checked or changed yourself._
+I used **Claude Code** (Anthropic's AI coding assistant) for most of this assignment, and I want to be clear about how:
+
+- **Choosing the level.** I gave it the candidate brief and my background and asked it to compare the five levels.
+  It recommended Level 4; I agreed and chose it.
+- **Writing the code.** Claude Code read the starter pack and wrote the code in `assistant/` (except `llm.py` and
+  the `handbook_path` / `load_handbook` functions, which came with the starter), the tests in
+  `tests/test_assistant.py`, and the evaluation scripts in `evaluation/`. I asked it to keep everything simple and
+  explainable, with no heavy libraries, which is why BM25 is written out by hand.
+- **Research and numbers.** It wrote the test questions, ran the evaluation on six generated handbooks and the
+  comparison of variants, and drafted RESEARCH.md from those results. Every number in RESEARCH.md comes from
+  `python -m evaluation.evaluate` and `python -m evaluation.compare`, which anyone can re-run.
+- **Design decisions.** Several came from the measurements rather than from guesses: dropping title weighting and a
+  second refusal rule when they made no difference, and keeping the refusal bar at 0.6 because a lower bar produced
+  made-up answers.
+- **What I did myself.** I set up the tools (Python, Git, Ollama), generated my data, made the final choices on the
+  level and on keeping the model check optional, created the GitHub repository, and recorded the video.
+
+The model check in `assistant/verify.py` was tested only with a fake model, because the Ollama download did not
+finish on my connection in time. A real-model run is the first thing I would add.
