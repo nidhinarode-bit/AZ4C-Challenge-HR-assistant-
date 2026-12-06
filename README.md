@@ -121,7 +121,8 @@ Python 3.10 or newer. The assistant itself uses only the standard library; `pyte
 python data/generate.py --me <your email>
 pip install -r requirements.txt
 python -m pytest                                   # sample tests + my own tests (31)
-python -c "from assistant import answer; print(answer('How many earned leaves do I get?'))"
+python demo.py                                     # five example questions, one at a time
+python demo.py "How long is probation?"            # any question
 python -m evaluation.evaluate --show               # my test set on 6 generated handbooks
 python -m evaluation.evaluate --holdout            # the questions I never tuned on
 python -m evaluation.compare                       # the comparison table in RESEARCH.md
